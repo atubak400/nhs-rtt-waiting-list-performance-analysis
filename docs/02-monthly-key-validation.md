@@ -1,0 +1,49 @@
+# Monthly RTT Row Key Validation — 2025/26
+
+## Why I ran the check
+
+The first check found that five columns together uniquely identified every row in the revised March 2026 extract. I repeated the check across all 12 monthly files to see whether the same combination worked throughout the financial year.
+
+The five columns were `Period`, `Provider Org Code`, `Commissioner Org Code`, `RTT Part Type`, and `Treatment Function Code`. A row was flagged if another row in the same file had the same values in all five columns.
+
+## Python code
+
+This cell reuses the `row_key` list from the [March profiling notebook notes](01-march-2026-profiling.md). It reads the five key columns from each CSV in `data/raw` and reports one summary row per file.
+
+```python
+monthly_results = []
+
+for csv_file in sorted(Path("data/raw").glob("*.csv")):
+    monthly_keys = pd.read_csv(csv_file, usecols=row_key, dtype="string")
+    repeated_keys = monthly_keys.duplicated(subset=row_key, keep=False)
+
+    monthly_results.append({
+        "File": csv_file.name,
+        "Rows checked": len(monthly_keys),
+        "Rows sharing a key": repeated_keys.sum(),
+    })
+
+display(pd.DataFrame(monthly_results))
+```
+
+## Results
+
+| Reporting month | Rows checked | Rows sharing a key |
+|---|---:|---:|
+| April 2025 | 183,735 | 0 |
+| May 2025 | 183,418 | 0 |
+| June 2025 | 184,744 | 0 |
+| July 2025 | 184,568 | 0 |
+| August 2025 | 179,028 | 0 |
+| September 2025 | 184,484 | 0 |
+| October 2025 | 185,742 | 0 |
+| November 2025 | 180,291 | 0 |
+| December 2025 | 179,823 | 0 |
+| January 2026 | 183,417 | 0 |
+| February 2026 | 181,233 | 0 |
+| March 2026 | 184,184 | 0 |
+| **Total** | **2,194,667** | **0** |
+
+## What the results mean
+
+Every file returned zero rows sharing a key. The five columns together uniquely identified each row **within its monthly extract**. This confirms that the same combination worked in all 12 files checked.
