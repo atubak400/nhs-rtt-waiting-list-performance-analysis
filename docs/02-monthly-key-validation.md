@@ -47,3 +47,35 @@ display(pd.DataFrame(monthly_results))
 ## What the results mean
 
 Every file returned zero rows sharing a key. The five columns together uniquely identified each row **within its monthly extract**. This confirms that the same combination worked in all 12 files checked.
+
+## Check for blank values in the row key
+
+### Why I ran the check
+
+The uniqueness check showed that no two rows in the same file shared all five key values. A row can be unique even if one of its key fields is blank, so I ran a separate check to confirm that every row had a value in all five fields.
+
+### Python code
+
+The code reuses the same `row_key` list. It treats empty cells and cells containing only whitespace as blank. For each file, it counts the rows with at least one blank key field and reports the number of blanks in each key column.
+
+```python
+blank_key_results = []
+
+for csv_file in sorted(Path("data/raw").glob("*.csv")):
+    monthly_keys = pd.read_csv(
+        csv_file, usecols=row_key, dtype="string", keep_default_na=False
+    )
+    blank_fields = monthly_keys.apply(lambda column: column.str.strip().eq(""))
+
+    blank_key_results.append({
+        "File": csv_file.name,
+        "Rows with a blank key field": blank_fields.any(axis=1).sum(),
+        **blank_fields.sum().to_dict(),
+    })
+
+display(pd.DataFrame(blank_key_results))
+```
+
+### Results and interpretation
+
+Across **2,194,667 rows** in all **12 monthly extracts**, **zero rows** had a blank in any of the five key columns. Taken together, the two checks show that every row had all five key values and that each combination was unique within its monthly file.
