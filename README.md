@@ -35,10 +35,12 @@ The project uses 12 monthly NHS England RTT extracts covering April 2025 to Marc
 
 - Collected all 12 monthly extracts and organised them in a local `data/raw` folder.
 - Used Python to preview the first 10 rows and six selected columns from the revised March 2026 extract. The preview showed how the file reports counts by specialty and includes subtotals across specialties.
-- Checked whether the reporting period, provider code, commissioner code, RTT part type, and treatment function code together identify each row. Across all **184,184 rows** in the March extract, **zero rows shared the same combination**.
+- Tested whether the reporting period, provider code, commissioner code, RTT part type, and treatment function code together identify each row. The combination was unique across all **184,184 rows** in the March extract.
+- Extended the check to all 12 monthly extracts. Across **2,194,667 rows**, no rows shared the same five key values within any monthly file, and no rows had a blank in any of the five key columns.
 
 ## Project documentation
 
-- [March 2026 Python profiling notes](docs/01-march-2026-profiling.md) — the code for both checks, why each was run, and what the output showed.
+- [March 2026 Python profiling notes](docs/01-march-2026-profiling.md) — the preview and initial row-key check, with the Python code and results.
+- [Monthly row-key validation](docs/02-monthly-key-validation.md) — the Python code and results for checking repeated keys and blank key fields across all 12 extracts.
 
 This repository will be updated as the project progresses, with notes on cleaning decisions, validation checks, the data model, and reporting methodology. The raw CSVs, working notebook, and Power BI project files are kept locally.
