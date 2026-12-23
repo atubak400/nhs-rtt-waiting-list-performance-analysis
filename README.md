@@ -18,28 +18,27 @@ This portfolio project examines how England’s waiting list for planned special
 - What share of those pathways had been waiting up to and including 18 weeks, and how did that compare with the NHS operational standard of 92%?
 - Which providers and specialties accounted for the most pathways waiting more than 52 weeks?
 
-## Data and tools
+## Data sources
 
-The project uses 12 monthly Referral to Treatment extracts published by NHS England, covering April 2025 to March 2026. The extracts report grouped counts of pathways. A waiting-list total therefore measures pathways, and one patient can contribute to more than one pathway.
+The project uses 12 monthly NHS England RTT extracts covering April 2025 to March 2026.
 
-- **Power Query** was used to inspect the revised March 2026 extract.
-- **Python and pandas** are used to preview the data and will support repeatable checks across the monthly files.
-- **SQL** is planned for validation and analysis.
-- **Power BI** is planned for the interactive report.
+- [NHS England RTT data for 2025/26](https://www.england.nhs.uk/statistics/statistical-work-areas/rtt-waiting-times/rtt-data-2025-26/)
+- [NHS England RTT definitions and methodology](https://www.england.nhs.uk/statistics/statistical-work-areas/rtt-waiting-times/rtt-statistics-user-guidance/)
 
-[Download the NHS England RTT data for 2025/26](https://www.england.nhs.uk/statistics/statistical-work-areas/rtt-waiting-times/rtt-data-2025-26/)
+## Tools and why they were chosen
 
-[Read the NHS England RTT definitions and methodology](https://www.england.nhs.uk/statistics/statistical-work-areas/rtt-waiting-times/rtt-statistics-user-guidance/)
+- **Python and pandas — data profiling and validation.** I chose Python because I can write a check once, run it against each monthly CSV, and see exactly which file has an issue before combining the extracts.
+- **SQL — validation and analysis.** I plan to use SQL to query the prepared data and calculate measures by reporting month, provider, and specialty.
+- **Power BI — interactive reporting.** I chose Power BI so readers can explore the results without running Python code. For example, an elective care manager will be able to select Urology and see the waiting-list trend, 18-week performance, and long waits for that specialty.
 
 ## Current progress
 
 - Collected all 12 monthly extracts and organised them in a local `data/raw` folder.
-- Opened the revised March 2026 extract in Power Query to understand what a row represents.
-- Used Python to display the first 10 rows and six selected columns from the March file.
-- Confirmed how a specialty row differs from a subtotal in the preview. For Buckshaw Hospital and National Commissioning Hub 1, the March sample shows one incomplete General Surgery pathway and one incomplete Urology pathway. The `Total` row shows two incomplete pathways for that group.
-
-**Next step.** Check whether the reporting period, provider code, commissioner code, RTT part type and treatment function code together identify each row in the full March extract.
+- Used Python to preview the first 10 rows and six selected columns from the revised March 2026 extract. The preview showed how the file reports counts by specialty and includes subtotals across specialties.
+- Checked whether the reporting period, provider code, commissioner code, RTT part type, and treatment function code together identify each row. Across all **184,184 rows** in the March extract, **zero rows shared the same combination**.
 
 ## Project documentation
 
-This repository will be updated as the analysis progresses, with notes on data preparation, cleaning decisions, validation checks, the data model and reporting methodology. The raw CSVs, working notebook and Power BI report are kept locally.
+- [March 2026 Python profiling notes](docs/01-march-2026-profiling.md) — the code for both checks, why each was run, and what the output showed.
+
+This repository will be updated as the project progresses, with notes on cleaning decisions, validation checks, the data model, and reporting methodology. The raw CSVs, working notebook, and Power BI project files are kept locally.
